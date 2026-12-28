@@ -29,23 +29,19 @@ npm run build
 
 ## Two decisions I made
 
-### 1. Money is stored as whole paise, not decimal rupees
+### 1. Storing money in paise
 
-In JavaScript `0.1 + 0.2` is `0.30000000000000004`, so decimal balances slowly drift and never reach
-exactly zero. Every amount here is a whole number of paise. When a split doesn't divide evenly,
-shares are rounded down and the leftover paise go to whoever lost the most in rounding, so ₹100
-between three people is 33.34 + 33.33 + 33.33. One function, `splitByWeights`, handles both equal and
-percentage splits.
+I store every amount in paise instead of rupees. JavaScript gets decimals slightly wrong
+(`0.1 + 0.2` comes out as `0.30000000000000004`), and I didn't want someone still owing a fraction
+of a paisa after settling up. Whole numbers don't have that problem. If three people split ₹100, one
+of them pays the extra paisa: 33.34 + 33.33 + 33.33. It does mean I have to convert amounts whenever
+I read them from the form or show them on screen.
 
-**Trade-off:** amounts must be converted when read from the form and formatted when shown.
+### 2. Only drawing the rows you can see
 
-### 2. The table only renders the rows you can see
-
-Putting 10,000 rows on the page makes the browser slow. Since libraries weren't allowed, every row
-has a fixed height of 44px, so the first visible row is just `scrollTop / 44`. Only a few dozen
-rows exist at a time, and an empty row above and below keeps the scrollbar the right size.
-
-**Trade-off:** rows can't grow, so long text is cut off with "…" and shown in full on hover.
+I only draw the table rows you can see. All 10,000 at once would make scrolling slow, and I couldn't
+use a library for it. So I made every row 44px tall, which means the scroll position tells me which
+rows to show. The catch is that long text gets cut off. Hover over it and you'll see the rest.
 
 ## Where things are
 
