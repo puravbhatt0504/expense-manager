@@ -3,7 +3,7 @@
 Split shared expenses, build your own expense form, and browse 10,000 rows without pagination.
 React 19, TypeScript and plain CSS. React is the only runtime dependency.
 
-**Live link:** _add after deploying_
+**Live link:** https://puravbhatt0504.github.io/expense-manager/
 
 ![Expense Manager with 10,000 expenses loaded](docs/screenshot.png)
 
